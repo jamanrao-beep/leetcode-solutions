@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void give_hash(int hash[], string a, int n) {
+    void give_hash(int hash[], string& a, int n) {
         for (int i = 0; i < n; i++) {
             hash[a[i] - 'a'] += 1;
         }
