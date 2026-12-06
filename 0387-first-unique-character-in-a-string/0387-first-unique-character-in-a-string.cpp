@@ -7,13 +7,11 @@ public:
             freq[c-'a']+=1;
         }
 
-        for(char c : s)
-        {
-            if(freq[c-'a']==1)
-            {
-                return s.find(c);
-            }
+        for (int i = 0; i < s.size(); i++) {
+            if (freq[s[i] - 'a'] == 1) {
+            return i;
         }
+    }
         return -1;
     }
 };
