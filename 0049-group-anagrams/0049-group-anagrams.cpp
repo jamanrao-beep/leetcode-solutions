@@ -1,38 +1,33 @@
 class Solution {
 public:
-    map<char, int> findHashmap(string s, map<char, int> mapp) {
-        int x = s.size();
-        for (int i = 0; i < x; i++) {
-            mapp[s[i]] += 1;
-        }
-
-        return mapp;
-    }
-
-    string buildKeyMap(map<char, int> k) {
-        string s = "";
-        auto it = k.begin();
-        while (it != k.end() && it->second > 0) {
-            s.push_back(it->first);
-            --it->second;
-            if (it->second == 0) {
-                ++it;
-            }
-        }
-        return s;
-    }
-
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        unordered_map<string, vector<string>> mpp;
-        map<char, int> mpp2;
-        for (int i = 0; i < strs.size(); i++) {
-            string k = buildKeyMap(findHashmap(strs[i], mpp2));
-            mpp[k].push_back(strs[i]);
+        unordered_map<string, vector<string>> groups;
+        groups.reserve(strs.size());
+
+        array<int, 26> freq{};
+        string key;
+
+        for (const string& s : strs) {
+            freq.fill(0);
+            for (char c : s) {
+                freq[c - 'a'] += 1;
+            }
+
+            // Serialize exact counts with '#' delimiters to prevent collisions
+            // (e.g., count 11 vs. counts 1 and 1)
+            key.clear();
+            for (int count : freq) {
+                key.push_back('#');
+                key += to_string(count);
+            }
+
+            groups[key].push_back(s);
         }
 
         vector<vector<string>> ans;
-        for (auto& it : mpp) {
-            ans.push_back(it.second);
+        ans.reserve(groups.size());
+        for (auto& entry : groups) {
+            ans.push_back(move(entry.second));
         }
 
         return ans;
