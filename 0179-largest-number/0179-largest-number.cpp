@@ -1,34 +1,31 @@
+#include <algorithm>
 #include <string>
 #include <vector>
+
 using namespace std;
 
 class Solution {
 public:
     string largestNumber(vector<int>& nums) {
-        int n = nums.size();
-
-        for (int i = 0; i < n - 1; ++i) {
-            for (int j = i + 1; j < n; ++j) {
-                string s1 = to_string(nums[i]);
-                string s2 = to_string(nums[j]);
-
-                if (s2 + s1 > s1 + s2) {
-                    int temp = nums[i];
-                    nums[i] = nums[j];
-                    nums[j] = temp;
-                }
-            }
+        vector<string> strs;
+        strs.reserve(nums.size());
+        for (int num : nums) {
+            strs.push_back(to_string(num));
         }
 
-        string ans = "";
-        for (int x : nums) {
-            ans += to_string(x);
-        }
+        sort(strs.begin(), strs.end(), [](const string& a, const string& b) {
+            return a + b > b + a;
+        });
 
-        if (!ans.empty() && ans[0] == '0') {
+        // If the largest element is "0", all elements are 0.
+        if (strs[0] == "0") {
             return "0";
         }
 
-        return ans;
+        string result;
+        for (const string& s : strs) {
+            result += s;
+        }
+        return result;
     }
 };
